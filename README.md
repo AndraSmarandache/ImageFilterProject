@@ -1,6 +1,6 @@
 # Gaussian Blur Image Processor
 
-A comprehensive implementation of Gaussian filtering for image processing, featuring sequential, parallel MPI, and GPU-accelerated OpenCL versions with detailed performance analysis.
+A Gaussian blur benchmark comparing sequential C# with OpenCvSharp, parallel Python with MPI, and C++ on a GPU with OpenCL. See [the narrower C# and MPI project](https://github.com/AndraSmarandache/ImageFilteringProject) for the two-implementation comparison.
 
 ## 🎯 Project Overview
 
@@ -14,7 +14,7 @@ The project processes images ranging from 128×128 to 32768×32768 pixels using 
 ## 🏗️ Project Structure
 
 ```
-ImageFilteringProject/
+ImageFilterProject/
 ├── Sequential/           # C# sequential implementation
 ├── gaussian_blur_mpi/    # Python MPI parallel implementation  
 ├── OPENCL/              # C++ OpenCL GPU implementation
@@ -60,13 +60,14 @@ ImageFilteringProject/
 - OpenCvSharp package
 
 **How to run:**
-1. Open `FilterImages.sln` in Visual Studio
+1. Open [`Sequential/FilterImages.sln`](Sequential/FilterImages.sln) in Visual Studio
 2. Press F5 to debug or use `Debug > Start Without Debugging`
 
 ### Parallel MPI Implementation (Python)
 
 **Requirements:**
 - Python 3.9+
+- An MPI runtime that provides `mpiexec`
 - MPI4Py
 - OpenCV for Python
 - NumPy
@@ -78,13 +79,11 @@ pip install mpi4py opencv-python numpy
 
 **Execution:**
 ```bash
-mpiexec -n <number_of_processes> python gaussian_filter_mpi.py
+cd gaussian_blur_mpi
+mpiexec -n 4 python gaussian_blur_mpi.py
 ```
 
-Example with 8 processes:
-```bash
-mpiexec -n 8 python gaussian_filter_mpi.py
-```
+The script uses the image paths configured in `gaussian_blur_mpi.py`. The default input is the included 32768×32768 image and can require substantial memory.
 
 ### OpenCL GPU Implementation (C++)
 
@@ -94,7 +93,7 @@ mpiexec -n 8 python gaussian_filter_mpi.py
 - Compatible GPU (Intel Iris Xe or NVIDIA GeForce recommended)
 
 **How to run:**
-1. Open the OpenCL project in Visual Studio
+1. Open [`OPENCL/OPENCL.sln`](OPENCL/OPENCL.sln) in Visual Studio
 2. Ensure OpenCL SDK is properly configured
 3. Build and run the solution
 
@@ -176,10 +175,7 @@ For comprehensive algorithm analysis, experimental methodology, and detailed res
 
 ## 📄 References
 
-- [MPI Image Processing Case Study](https://github.com/example/mpi-image-processing)
-- [Parallel Image Processing with MPI](https://example.com/parallel-processing)
 - [Gaussian Kernel Matrix Calculation](https://stackoverflow.com/questions/29731726/how-to-calculate-a-gaussian-kernel-matrix-efficiently-in-numpy)
-- [Image Filtering using OpenCL](https://stackoverflow.com/questions/29731726/how-to-calculate-a-gaussian-kernel-matrix-efficiently-in-numpy)
 ---
 
 *Developed by Smarandache Andra-Maria, CR 3.1B*
